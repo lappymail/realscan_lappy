@@ -1,0 +1,19 @@
+{
+    "name": "ajiba/pdf417",
+    "autoload": {
+        "psr-4": {
+            "Ajiba\\Pdf417\\": "src/"
+        }
+    },
+    "require": {
+        "vlucas/phpdotenv": "^5.6",
+        "bigfish/pdf417": "^0.3.0",
+        "leongrdic/pdf417": "^1.0",
+        "phpmailer/phpmailer": "^6.9",
+        "google/apiclient-services": "*",
+        "google/apiclient": "*"
+    },
+    "config": {
+        "process-timeout": 600
+    }
+}

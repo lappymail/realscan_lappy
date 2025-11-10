@@ -1,0 +1,216 @@
+<!-- Barcode generation warning modal -->
+        <div class="modal fade font-monospace" id="warningModal" tabindex="-1" aria-labelledby="warningModalLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="warningModalLabel">Are you sure?</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>
+                            Please make sure all fields are filled out correctly.
+                            After creating the barcode, you cannot change the data!
+                        </p>
+                        <br>
+                        <div class="d-grid gap-2 pb-3">
+                            <a class="btn btn-primary btn-lg" onclick="createBarocde()" role="button">Purchase</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Modal -->
+        <div class="modal fade font-monospace" id="registerModal" tabindex="-1" aria-labelledby="registerModallLabel"
+            aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="registerModalLabel">Ooops! You are not logged!</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>
+                            To create barcode you need to login with access key.
+                            If you don't have accessKey yet, click "Pricing" button.
+                        </p>
+                        <div class="d-grid gap-2 pb-3">
+                            <a class="btn btn-outline-primary btn-lg" href="/"
+                                role="button">Login</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+        <div class="container font-monospace px-3 py-4">
+            <div class="container d-flex justify-content-center font-monospace px-3 pt-5 pb-3">
+                <h3> Need help? </h3>
+            </div>
+
+            <p>
+                If you have problem with barcode generator please chat support<a
+                
+                    href="https://t.me/RealScanSupport">contact us</a>. We will gladly help you!
+            </p>
+        </div>
+
+
+
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-dark" style="z-index: auto;">
+        <div class="container d-flex justify-content-center">
+            <span class="text-muted font-monospace" style="color: whitesmoke;">
+                <small><small style="color: whitesmoke;">HOSTED © 2022 — <span id="currentYear"></span></small></small>
+            </span>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+
+
+
+    <div id="fs_div_all" style="all:initial;"><template shadowrootmode="open">
+            <div class="mainExtCont"
+                style="position:fixed; top:20px;right:20px; z-index:2147483647;box-shadow: 1px -1px 17px #888888;border-radius:10px;">
+                <link
+                    href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700&amp;display=swap"
+                    rel="stylesheet">
+                <div class="mainExtSubCont"></div>
+            </div>
+            <div class="extOtherPopups"></div>
+            <style>
+                /* devanagari */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 100;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/v20/pxiGyp8kv8JHgFVrLPTucXtAKPY.woff2) format('woff2');
+                    unicode-range: U+0900-097F, U+1CD0-1CF6, U+1CF8-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FB;
+                }
+
+                /* latin-ext */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 100;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/v20/pxiGyp8kv8JHgFVrLPTufntAKPY.woff2) format('woff2');
+                    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+                }
+
+                /* latin */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 100;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/v20/pxiGyp8kv8JHgFVrLPTucHtA.woff2) format('woff2');
+                    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+                }
+
+                /* devanagari */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 500;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/v20/pxiByp8kv8JHgFVrLGT9Z11lFc-K.woff2) format('woff2');
+                    unicode-range: U+0900-097F, U+1CD0-1CF6, U+1CF8-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FB;
+                }
+
+                /* latin-ext */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 500;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/v20/pxiByp8kv8JHgFVrLGT9Z1JlFc-K.woff2) format('woff2');
+                    unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
+                }
+
+                /* latin */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 500;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/v20/pxiByp8kv8JHgFVrLGT9Z1xlFQ.woff2) format('woff2');
+                    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+                }
+
+                /* poppins light */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 300;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/Poppins-Light.ttf) format('truetype');
+                    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+                }
+
+                /* poppins regular */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 400;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/Poppins-Regular.ttf) format('truetype');
+                    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+                }
+
+                /* poppins thin */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 100;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/Poppins-Thin.ttf) format('truetype');
+                    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+                }
+
+                /* poppins medium */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 500;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/Poppins-Medium.ttf) format('truetype');
+                    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+                }
+
+                /* poppins semi bold */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 600;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/Poppins-SemiBold.ttf) format('truetype');
+                    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+                }
+
+                /* poppins bold */
+                @font-face {
+                    font-family: 'Poppins';
+                    font-style: normal;
+                    font-weight: 700;
+                    src: url(chrome-extension://dgejbgnnbfnaleggmgdmmdkklpgfkcdp/assets/poppins/Poppins-Bold.ttf) format('truetype');
+                    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+                }
+
+
+                .extOtherPopups {
+                    margin: 0;
+                    padding: 0;
+                    position: fixed;
+                    top: 240px;
+                    right: 0;
+                    z-index: 2147483647;
+                }
+
+                [event_type="click"] {
+                    cursor: pointer;
+                }
+            </style>
+        </template></div>
+
+        </html>
